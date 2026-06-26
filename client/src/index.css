@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-dark-900 dark:text-dark-100 bg-white dark:bg-dark-950 transition-colors duration-300;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-dark-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-dark-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-dark-500;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-500/20 text-primary-900 dark:text-primary-100;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-dark-800 dark:hover:bg-dark-700 text-dark-700 dark:text-dark-200 font-medium rounded-xl transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-2.5 border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-medium rounded-xl transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-dark-600 dark:text-dark-300 hover:bg-gray-100 dark:hover:bg-dark-800 rounded-xl transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-dark-900 rounded-2xl border border-gray-100 dark:border-dark-800 shadow-soft transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-soft-lg hover:-translate-y-1;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-dark-800 border border-gray-200 dark:border-dark-700 rounded-xl text-dark-900 dark:text-dark-100 placeholder-gray-400 dark:placeholder-dark-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300;
+  }
+
+  .glass {
+    @apply bg-white/70 dark:bg-dark-900/70 backdrop-blur-xl border border-white/20 dark:border-dark-700/50;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 bg-clip-text text-transparent;
+  }
+
+  /* Blog content styling */
+  .blog-content {
+    @apply prose prose-lg dark:prose-invert max-w-none;
+  }
+
+  .blog-content h2 {
+    @apply text-2xl font-bold text-dark-900 dark:text-white mt-10 mb-4;
+  }
+
+  .blog-content h3 {
+    @apply text-xl font-semibold text-dark-800 dark:text-dark-100 mt-8 mb-3;
+  }
+
+  .blog-content p {
+    @apply text-dark-600 dark:text-dark-300 leading-relaxed mb-4;
+  }
+
+  .blog-content ul, .blog-content ol {
+    @apply mb-4 pl-6 text-dark-600 dark:text-dark-300;
+  }
+
+  .blog-content li {
+    @apply mb-2 leading-relaxed;
+  }
+
+  .blog-content blockquote {
+    @apply border-l-4 border-primary-500 pl-6 py-2 my-6 bg-primary-50/50 dark:bg-primary-900/10 rounded-r-xl italic text-dark-600 dark:text-dark-300;
+  }
+
+  .blog-content pre {
+    @apply bg-dark-900 dark:bg-dark-950 text-dark-100 rounded-xl p-5 my-6 overflow-x-auto text-sm leading-relaxed;
+  }
+
+  .blog-content code {
+    @apply font-mono;
+  }
+
+  .blog-content a {
+    @apply text-primary-600 dark:text-primary-400 hover:underline;
+  }
+
+  .blog-content img {
+    @apply rounded-xl my-6 w-full;
+  }
+
+  .blog-content strong {
+    @apply text-dark-900 dark:text-white font-semibold;
+  }
+
+  /* React Quill overrides */
+  .ql-toolbar.ql-snow {
+    @apply border-gray-200 dark:border-dark-700 bg-gray-50 dark:bg-dark-800 rounded-t-xl;
+  }
+
+  .ql-container.ql-snow {
+    @apply border-gray-200 dark:border-dark-700 bg-white dark:bg-dark-900 rounded-b-xl min-h-[300px] text-base;
+  }
+
+  .ql-editor {
+    @apply text-dark-900 dark:text-dark-100 min-h-[300px];
+  }
+
+  .ql-snow .ql-stroke {
+    @apply stroke-dark-600 dark:stroke-dark-300;
+  }
+
+  .ql-snow .ql-fill {
+    @apply fill-dark-600 dark:fill-dark-300;
+  }
+
+  .ql-snow .ql-picker-label {
+    @apply text-dark-600 dark:text-dark-300;
+  }
+
+  .ql-snow .ql-picker-options {
+    @apply bg-white dark:bg-dark-800 border-gray-200 dark:border-dark-700;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
